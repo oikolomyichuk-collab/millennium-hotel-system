@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Готель «Millennium» — Інформаційна система</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+<aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <span>Навігація системи</span>
+        <button class="close-sidebar" onclick="closeSidebar()">✕</button>
+    </div>
+    <nav id="sidebarMenu" class="sidebar-nav"></nav>
+</aside>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰ Меню</button>
+        <div class="brand" onclick="showPage('homePage')">
+            <h1>Готель «Millennium»</h1>
+            <span>Система обліку номерного фонду та бронювань</span>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <span id="userStatusText" class="user-badge">Роль: Гість</span>
+        <button id="authTopBtn" class="btn btn-purple" onclick="showPage('authPage')">Увійти</button>
+        <button id="logoutTopBtn" class="btn btn-red" style="display:none;" onclick="logoutUser()">Вийти</button>
+    </div>
+</header>
+
+<main class="main-content">
+    <div id="alertBox" class="alert"></div>
+
+    <section id="homePage" class="page active">
+        <div class="hero-block">
+            <h2>Ласкаво просимо до готелю «Millennium»</h2>
+            <p>
+                Сучасний триповерховий готельний комплекс на 15 комфортабельних номерів категорій «Стандарт» та «Люкс».
+                Ми пропонуємо прозору систему бронювання, цілодобовий сервіс обслуговування номерів, ресторанне харчування
+                та індивідуальний підхід до кожного мешканця.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-green" onclick="showPage('roomsPage')">Переглянути номери</button>
+                <button id="heroLoginBtn" class="btn btn-purple" onclick="showPage('authPage')">Увійти або зареєструватися</button>
+                <button id="heroRentBtn" class="btn btn-orange" style="display:none;" onclick="showPage('clientRentPage')">Оренда номера та замовлення додаткових послуг</button>
+                <button id="heroInvoicesBtn" class="btn btn-purple" style="display:none;" onclick="showPage('clientInvoicePage')">Мої квитанції</button>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-card-header">Номерний фонд</div>
+                <p>10 затишних номерів категорії «Стандарт» на першому та другому поверхах і 5 просторих номерів класу «Люкс» на третьому поверсі.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-header">Правила проживання</div>
+                <p>Заселення проводиться за наявності паспорта з повною оплатою вартості номера. Додаткові послуги оплачуються під час здачі ключів.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-header">Додаткові послуги</div>
+                <p>Сніданки, обіди та вечері з доставкою в номер, прання та прасування одягу, трансфер з вокзалу й екскурсійний супровід.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="authPage" class="page">
+        <div class="auth-wrapper">
+            <div id="loginCard" class="dark-panel">
+                <div class="dark-panel-header">Авторизація в системі «Millennium»</div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>Логін:</label>
+                        <input type="text" id="loginInput" placeholder="Введіть логін">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль:</label>
+                        <input type="password" id="passwordInput" placeholder="Введіть пароль">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-green" onclick="submitLogin()">Увійти</button>
+                        <button class="btn btn-purple" onclick="showPage('registerPage')">Реєстрація</button>
+                    </div>
+                    <p class="hint-text">
+                        Облікові записи для входу:<br>
+                        Клієнт: <strong>client</strong> / <strong>1112</strong><br>
+                        Менеджер: <strong>manager</strong> / <strong>1113</strong><br>
+                        Адміністратор: <strong>admin</strong> / <strong>1114</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registerPage" class="page">
+        <div class="auth-wrapper">
+            <div class="dark-panel">
+                <div class="dark-panel-header">Реєстрація нового клієнта</div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>Логін для входу:</label>
+                        <input type="text" id="regLogin" placeholder="Наприклад: petrenko">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль:</label>
+                        <input type="password" id="regPassword" placeholder="Придумайте пароль">
+                    </div>
+                    <div class="form-group">
+                        <label>Електронна пошта (Email):</label>
+                        <input type="email" id="regEmail" placeholder="petrenko@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Номер телефону:</label>
+                        <input type="text" id="regPhone" placeholder="+380501112233">
+                    </div>
+                    <div class="form-group">
+                        <label>ПІБ (повністю):</label>
+                        <input type="text" id="regFullName" placeholder="Петренко Петро Петрович">
+                    </div>
+                    <div class="form-group">
+                        <label>Серія та номер паспорта:</label>
+                        <input type="text" id="regPassport" placeholder="АА123456">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-green" onclick="submitRegister()">Зареєструватися</button>
+                        <button class="btn btn-orange" onclick="showPage('authPage')">Назад до входу</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roomsPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">
+                <span>Каталог номерів готелю «Millennium»</span>
+                <span id="guestLockLabel" class="lock-tag" style="display:none;">Оренда заблокована для Гостя</span>
+            </div>
+            <div class="panel-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Номер</th>
+                            <th>Поверх</th>
+                            <th>Категорія</th>
+                            <th>Місткість</th>
+                            <th>Ціна / доба</th>
+                            <th>Статус</th>
+                            <th>Дія</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roomsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientRentPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">Оренда номера та замовлення додаткових послуг</div>
+            <div class="panel-body">
+                <h3>1. Оренда вільного номера</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Оберіть вільний номер:</label>
+                        <select id="clientRoomSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата та час заїзду:</label>
+                        <input type="datetime-local" id="clientCheckIn" value="2026-11-20T14:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Дата та час виїзду:</label>
+                        <input type="datetime-local" id="clientCheckOut" value="2026-11-23T12:00">
+                    </div>
+                </div>
+                <button class="btn btn-green" onclick="submitClientRent()">Підтвердити оренду номера</button>
+
+                <hr class="divider">
+
+                <h3>2. Замовлення додаткової послуги до бронювання</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Ваше бронювання:</label>
+                        <select id="clientBookingSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Послуга:</label>
+                        <select id="clientServiceSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Кількість:</label>
+                        <input type="number" id="clientServiceQty" value="1" min="1" max="50">
+                    </div>
+                </div>
+                <button class="btn btn-orange" onclick="submitClientService()">Додати послугу до замовлення</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientInvoicePage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">Мої бронювання та розрахунок вартості</div>
+            <div class="panel-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№ Бронювання</th>
+                            <th>Кімната</th>
+                            <th>Заїзд</th>
+                            <th>Виїзд</th>
+                            <th>Статус</th>
+                            <th>За номер</th>
+                            <th>За послуги</th>
+                            <th>Загальна сума</th>
+                            <th>Стан оплати</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientInvoicesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="manageBookingsPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">
+                <span>Поселення, виселення та розрахунки</span>
+                <span id="totalRevenueLabel" class="revenue-tag">Виручка: 0 грн</span>
+            </div>
+            <div class="panel-body">
+                <div class="btn-row" style="margin-bottom: 16px;">
+                    <button type="button" class="btn btn-purple" onclick="toggleStaffCreateUserForm()">Створити нового користувача (з паспортом)</button>
+                </div>
+
+                <div id="staffCreateUserBlock" style="display:none; background:#f3f4f6; padding:18px; border-radius:8px; border:1px solid #d1d5db; margin-bottom:20px;">
+                    <h3 style="margin-top:0;">Реєстрація нового користувача в базі даних</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>ПІБ нового користувача:</label>
+                            <input type="text" id="mgrNewClientName" placeholder="Іваненко Іван Іванович">
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон:</label>
+                            <input type="text" id="mgrNewClientPhone" placeholder="+380501234567">
+                        </div>
+                        <div class="form-group">
+                            <label>Серія та номер паспорта:</label>
+                            <input type="text" id="mgrNewClientPassport" placeholder="АА123456">
+                        </div>
+                        <div class="form-group">
+                            <label>Електронна пошта (Email):</label>
+                            <input type="email" id="mgrNewClientEmail" placeholder="client@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Логін для входу (необов'язково):</label>
+                            <input type="text" id="mgrNewClientLogin" placeholder="ivanenko">
+                        </div>
+                        <div class="form-group">
+                            <label>Пароль (необов'язково):</label>
+                            <input type="password" id="mgrNewClientPassword" placeholder="1112">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-green" onclick="submitManagerNewClient()">Зберегти нового користувача в БД</button>
+                        <button type="button" class="btn btn-orange" onclick="toggleStaffCreateUserForm()">Скасувати</button>
+                    </div>
+                </div>
+
+                <h3>1. Нове бронювання від менеджера</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Клієнт (дані паспорта вже в системі):</label>
+                        <select id="mgrClientSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Вільний номер:</label>
+                        <select id="mgrRoomSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Заїзд:</label>
+                        <input type="datetime-local" id="mgrCheckIn" value="2026-11-22T14:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Виїзд:</label>
+                        <input type="datetime-local" id="mgrCheckOut" value="2026-11-25T12:00">
+                    </div>
+                </div>
+                <button class="btn btn-green" onclick="submitManagerBooking()">Оформити бронювання</button>
+
+                <hr class="divider">
+
+                <h3>2. Журнал поселення та виселення (для зареєстрованих клієнтів паспорт підтверджено в БД)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Клієнт</th>
+                            <th>Номер</th>
+                            <th>Період</th>
+                            <th>Статус</th>
+                            <th>За номер</th>
+                            <th>Послуги</th>
+                            <th>Разом</th>
+                            <th>Оплата</th>
+                            <th>Операція</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mgrBookingsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="manageCatalogPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">Керування номерним фондом та додатковими послугами</div>
+            <div class="panel-body">
+                <h3>Додати новий номер до фонду готелю</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Номер кімнати:</label>
+                        <input type="text" id="newRoomNumber" placeholder="Наприклад: 306">
+                    </div>
+                    <div class="form-group">
+                        <label>Категорія:</label>
+                        <select id="newRoomCategory"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Поверх:</label>
+                        <input type="number" id="newRoomFloor" value="3" min="1" max="10">
+                    </div>
+                </div>
+                <button class="btn btn-green" onclick="submitNewRoom()">Додати номер</button>
+
+                <hr class="divider">
+
+                <h3>Додати нову додаткову послугу</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Назва послуги:</label>
+                        <input type="text" id="newSrvName" placeholder="Наприклад: Спа-комплекс">
+                    </div>
+                    <div class="form-group">
+                        <label>Опис:</label>
+                        <input type="text" id="newSrvDesc" placeholder="Відвідування басейну та сауни">
+                    </div>
+                    <div class="form-group">
+                        <label>Ціна (грн):</label>
+                        <input type="number" id="newSrvPrice" value="450">
+                    </div>
+                </div>
+                <button class="btn btn-orange" onclick="submitNewService()">Додати послугу</button>
+
+                <hr class="divider">
+
+                <h3>Актуальний перелік послуг у базі даних</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Назва</th>
+                            <th>Опис</th>
+                            <th>Ціна</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mgrServicesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="manageClientsPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">Зареєстровані клієнти готелю в базі даних</div>
+            <div class="panel-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ПІБ</th>
+                            <th>Телефон</th>
+                            <th>Паспортні дані</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mgrClientsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="adminAddManagerPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">Додавання нового менеджера системи</div>
+            <div class="panel-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>ПІБ менеджера:</label>
+                        <input type="text" id="newMgrName" placeholder="Сидоренко Олена Іванівна">
+                    </div>
+                    <div class="form-group">
+                        <label>Логін для входу:</label>
+                        <input type="text" id="newMgrLogin" placeholder="manager2">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль:</label>
+                        <input type="password" id="newMgrPassword" placeholder="Введіть пароль">
+                    </div>
+                </div>
+                <button class="btn btn-green" onclick="submitNewManager()">Створити обліковий запис менеджера</button>
+
+                <hr class="divider">
+
+                <h3>Діючі менеджери готелю</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Логін</th>
+                            <th>ПІБ</th>
+                            <th>Роль</th>
+                        </tr>
+                    </thead>
+                    <tbody id="managersListBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="adminSystemPage" class="page">
+        <div class="dark-panel">
+            <div class="dark-panel-header">База даних готелю: клієнти, послуги, облікові записи та аудит</div>
+            <div class="panel-body">
+                <h3>1. Клієнти в базі даних MySQL (таблиця Client)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ПІБ</th>
+                            <th>Телефон</th>
+                            <th>Паспортні дані</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminClientsDbBody"></tbody>
+                </table>
+
+                <hr class="divider">
+
+                <h3>2. Додаткові послуги в базі даних MySQL (таблиця Service)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Назва</th>
+                            <th>Опис</th>
+                            <th>Ціна</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminServicesDbBody"></tbody>
+                </table>
+
+                <hr class="divider">
+
+                <h3>3. Облікові записи входу в систему</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Логін</th>
+                            <th>Ім'я / ПІБ</th>
+                            <th>Роль</th>
+                            <th>ID клієнта в БД</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersBody"></tbody>
+                </table>
+
+                <hr class="divider">
+
+                <h3>4. Останні події аудиту бази даних (таблиця AllTables_Log)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>LogId</th>
+                            <th>Таблиця</th>
+                            <th>RecordId</th>
+                            <th>Операція</th>
+                            <th>Деталі змін</th>
+                            <th>Час</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminLogsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

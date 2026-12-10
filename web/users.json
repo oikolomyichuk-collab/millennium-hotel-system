@@ -1,0 +1,32 @@
+{
+    "admin": {
+        "password": "793a84a351bd364d2f0323b67b39407711e54bc4748c439fb32734538ef8dd15",
+        "role": "Admin",
+        "client_id": null,
+        "name": "Адміністратор системи"
+    },
+    "manager": {
+        "password": "b7e307660e1611cb42bcb28e4bb4a6465ccb5ec2e028ca4be8b84e8787929a38",
+        "role": "Manager",
+        "client_id": null,
+        "name": "Менеджер рецепції"
+    },
+    "client": {
+        "password": "fe91a760983d401d9b679fb092b689488d1f46d92f3af5e9e93363326f3e8aa4",
+        "role": "Client",
+        "client_id": 1,
+        "name": "Захаренко Дмитро Іванович"
+    },
+    "zakharenko": {
+        "password": "fe91a760983d401d9b679fb092b689488d1f46d92f3af5e9e93363326f3e8aa4",
+        "role": "Client",
+        "client_id": 1,
+        "name": "Захаренко Дмитро Іванович"
+    },
+    "kovalenko": {
+        "password": "fe91a760983d401d9b679fb092b689488d1f46d92f3af5e9e93363326f3e8aa4",
+        "role": "Client",
+        "client_id": 2,
+        "name": "Коваленко Олена Петрівна"
+    }
+}
