@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Конфігурації та змінні середовища
+.env
+
+# Системні файли ОС та IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
